@@ -22,6 +22,7 @@ import { loadConfig } from "./config";
 import { useStompWeather } from "./useStompWeather";
 import type { WeatherMessage } from "./types/WeatherMessage";
 import { computeStormAlert } from "./storm";
+import {TemperatureChartCard} from "./TemperatureChartCard";
 
 function formatTimestampIsoToLocal(iso: string): string {
   const date = new Date(iso);
@@ -144,13 +145,16 @@ export default function App() {
                 </Alert>
             )}
 
-            <Grid component="div"  container spacing={2}>
-              <Grid size={{ xs: 12, md: 7 }}>
+            <Grid component="div" container spacing={2} alignItems="stretch">
+              {/* Main column */}
+              <Grid size={{ xs: 12, md: 8 }}>
                 <MetricCard title="Now" icon={<CloudIcon />}>
-                  <Stack spacing={1}>
+                  <Stack spacing={2}>
                     <Typography variant="h2" sx={{ lineHeight: 1.1 }}>
                       {message ? `${formatNumber(message.temperature, 1)} °C` : "—"}
                     </Typography>
+
+                    <TemperatureChartCard samples={feed.samples} />
 
                     <Stack direction="row" spacing={1} flexWrap="wrap">
                       <Chip
@@ -167,11 +171,7 @@ export default function App() {
                           variant="outlined"
                       />
                       {message?.humidityCategory && (
-                          <Chip
-                              label={message.humidityCategory}
-                              color="primary"
-                              variant="filled"
-                          />
+                          <Chip label={message.humidityCategory} color="primary" variant="filled" />
                       )}
                     </Stack>
 
@@ -183,97 +183,78 @@ export default function App() {
                   </Stack>
                 </MetricCard>
               </Grid>
-              <Grid size={{ xs: 12, md: 5 }}>
-                <Grid container spacing={2}>
-                  <Grid size={{ xs: 12 }}>
-                    <MetricCard title="Wind" icon={<AirIcon />}>
-                      <Stack spacing={1}>
-                        <Typography variant="h4">
-                          {message ? `${formatNumber(message.windspeed, 1)} m/s` : "—"}
-                        </Typography>
-                        <Typography variant="body2" color="text.secondary">
-                          Gust: {message ? `${formatNumber(message.windGust, 1)} m/s` : "—"}
-                        </Typography>
-                        <Typography variant="body2" color="text.secondary">
-                          Beaufort: {message?.beaufortScale ?? "—"} {message?.beaufortDescription ? `(${message.beaufortDescription})` : ""}
-                        </Typography>
-                      </Stack>
-                    </MetricCard>
-                  </Grid>
 
-                  <Grid size={{ xs: 12 }}>
-                    <MetricCard title="Light" icon={<WbSunnyIcon />}>
-                      <Stack spacing={1}>
-                        <Typography variant="h4">
-                          {message ? `${luxText(message.lux)} lux` : "—"}
-                        </Typography>
-                        <Typography variant="body2" color="text.secondary">
-                          Daylight: {message?.daylightState ?? "—"}
-                        </Typography>
-                      </Stack>
-                    </MetricCard>
-                  </Grid>
-                </Grid>
-              </Grid>
-
-              <Grid size={{ xs: 12, md:6 }}>
-                <MetricCard title="Rain">
-                  <Stack spacing={1}>
-                    <Typography variant="h4">
-                      {message ? `${formatNumber(message.rainfall, 1)} mm` : "—"}
-                    </Typography>
-
-                    <Typography variant="body2" color="text.secondary">
-                      Rate: {message ? `${formatNumber(message.rainRate ?? 0, 1)} mm/h` : "—"}
-                    </Typography>
-
-                    <Stack direction="row" spacing={1} flexWrap="wrap">
-                      <Chip
-                          label={`1h: ${message ? formatNumber(message.rainLast1Hour ?? 0, 1) : "—"} mm`}
-                          variant="outlined"
-                      />
-                      <Chip
-                          label={`24h: ${message ? formatNumber(message.rainLast24Hours ?? 0, 1) : "—"} mm`}
-                          variant="outlined"
-                      />
-                      <Chip
-                          label={`10m: ${message ? formatNumber(message.rainLast10Minutes ?? 0, 1) : "—"} mm`}
-                          variant="outlined"
-                      />
+              {/* Right-hand column: 4 stacked cards */}
+              <Grid size={{ xs: 12, md: 4 }}>
+                <Stack spacing={2} sx={{ height: "100%" }}>
+                  <MetricCard title="Wind" icon={<AirIcon />}>
+                    <Stack spacing={1}>
+                      <Typography variant="h4">
+                        {message ? `${formatNumber(message.windspeed, 1)} m/s` : "—"}
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        Gust: {message ? `${formatNumber(message.windGust, 1)} m/s` : "—"}
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        Beaufort: {message?.beaufortScale ?? "—"}{" "}
+                        {message?.beaufortDescription ? `(${message.beaufortDescription})` : ""}
+                      </Typography>
                     </Stack>
-                  </Stack>
-                </MetricCard>
-              </Grid>
+                  </MetricCard>
 
-              <Grid size={{ xs: 12, md:6 }}>
-                <MetricCard title="Pressure">
-                  <Stack spacing={1}>
-                    <Typography variant="h4">
-                      {message ? `${formatNumber(message.pressure, 1)} hPa` : "—"}
-                    </Typography>
-
-                    <Typography variant="body2" color="text.secondary">
-                      Tendency: {message?.pressureTendency ?? "—"}
-                    </Typography>
-
-                    <Stack direction="row" spacing={1} flexWrap="wrap">
-                      <Chip
-                          label={`1h: ${message ? formatNumber(message.pressureTrendHpaPerHour ?? 0, 1) : "—"} hPa`}
-                          variant="outlined"
-                      />
-                      <Chip
-                          label={`3h: ${message ? formatNumber(message.pressureTrendHpaPer3Hours ?? 0, 1) : "—"} hPa`}
-                          variant="outlined"
-                      />
+                  <MetricCard title="Light" icon={<WbSunnyIcon />}>
+                    <Stack spacing={1}>
+                      <Typography variant="h4">
+                        {message ? `${luxText(message.lux)} lux` : "—"}
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary">
+                        Daylight: {message?.daylightState ?? "—"}
+                      </Typography>
                     </Stack>
-                  </Stack>
-                </MetricCard>
+                  </MetricCard>
+
+                  <MetricCard title="Rain" icon={<WaterDropIcon />}>
+                    <Stack spacing={1}>
+                      <Typography variant="h4">
+                        {message ? `${formatNumber(message.rainfall, 1)} mm` : "—"}
+                      </Typography>
+
+                      <Typography variant="body2" color="text.secondary">
+                        Rate: {message ? `${formatNumber(message.rainRate ?? 0, 1)} mm/h` : "—"}
+                      </Typography>
+
+                      <Stack direction="row" spacing={1} flexWrap="wrap">
+                        <Chip label={`10m: ${message ? formatNumber(message.rainLast10Minutes ?? 0, 1) : "—"} mm`} variant="outlined" />
+                        <Chip label={`1h: ${message ? formatNumber(message.rainLast1Hour ?? 0, 1) : "—"} mm`} variant="outlined" />
+                        <Chip label={`24h: ${message ? formatNumber(message.rainLast24Hours ?? 0, 1) : "—"} mm`} variant="outlined" />
+                      </Stack>
+                    </Stack>
+                  </MetricCard>
+
+                  <MetricCard title="Pressure" icon={<CloudIcon />}>
+                    <Stack spacing={1}>
+                      <Typography variant="h4">
+                        {message ? `${formatNumber(message.pressure, 1)} hPa` : "—"}
+                      </Typography>
+
+                      <Typography variant="body2" color="text.secondary">
+                        Tendency: {message?.pressureTendency ?? "—"}
+                      </Typography>
+
+                      <Stack direction="row" spacing={1} flexWrap="wrap">
+                        <Chip label={`1h: ${message ? formatNumber(message.pressureTrendHpaPerHour ?? 0, 1) : "—"} hPa`} variant="outlined" />
+                        <Chip label={`3h: ${message ? formatNumber(message.pressureTrendHpaPer3Hours ?? 0, 1) : "—"} hPa`} variant="outlined" />
+                      </Stack>
+                    </Stack>
+                  </MetricCard>
+                </Stack>
               </Grid>
 
-              <Grid size={{ xs: 12}}>
+              {/* Full-width bottom details */}
+              <Grid size={{ xs: 12 }}>
                 <MetricCard title="Details (optional)">
                   <Grid container spacing={2}>
-                    <Grid size={{ xs: 12, md:4 }}>
+                    <Grid size={{ xs: 12, md: 4 }}>
                       <Typography variant="body2" color="text.secondary">
                         Vapour pressure: {message ? `${formatNumber(message.vapourPressure, 3)} kPa` : "—"}
                       </Typography>
@@ -284,7 +265,8 @@ export default function App() {
                         Absolute humidity: {message ? `${formatNumber(message.absoluteHumidity, 2)} g/m³` : "—"}
                       </Typography>
                     </Grid>
-                    <Grid size={{ xs: 12, md:4 }}>
+
+                    <Grid size={{ xs: 12, md: 4 }}>
                       <Typography variant="body2" color="text.secondary">
                         Wind chill: {message ? `${formatNumber(message.windChill, 1)} °C` : "—"}
                       </Typography>
@@ -295,7 +277,8 @@ export default function App() {
                         Condensation risk: {message?.condensationRisk ? "Yes" : "No"}
                       </Typography>
                     </Grid>
-                    <Grid size={{ xs: 12, md:4 }}>
+
+                    <Grid size={{ xs: 12, md: 4 }}>
                       <Typography variant="body2" color="text.secondary">
                         STOMP URL: {config.stompUrl}
                       </Typography>
@@ -307,6 +290,7 @@ export default function App() {
                 </MetricCard>
               </Grid>
             </Grid>
+
           </Stack>
         </Container>
       </Box>
