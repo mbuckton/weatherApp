@@ -5,8 +5,8 @@ import {
   AppBar,
   Box,
   Chip,
-  Container,
   Grid,
+  Container,
   Paper,
   Stack,
   Toolbar,
@@ -144,8 +144,8 @@ export default function App() {
                 </Alert>
             )}
 
-            <Grid container spacing={2}>
-              <Grid item xs={12} md={7}>
+            <Grid component="div"  container spacing={2}>
+              <Grid size={{ xs: 12, md: 7 }}>
                 <MetricCard title="Now" icon={<CloudIcon />}>
                   <Stack spacing={1}>
                     <Typography variant="h2" sx={{ lineHeight: 1.1 }}>
@@ -183,10 +183,9 @@ export default function App() {
                   </Stack>
                 </MetricCard>
               </Grid>
-
-              <Grid item xs={12} md={5}>
+              <Grid size={{ xs: 12, md: 5 }}>
                 <Grid container spacing={2}>
-                  <Grid item xs={12}>
+                  <Grid size={{ xs: 12 }}>
                     <MetricCard title="Wind" icon={<AirIcon />}>
                       <Stack spacing={1}>
                         <Typography variant="h4">
@@ -202,7 +201,7 @@ export default function App() {
                     </MetricCard>
                   </Grid>
 
-                  <Grid item xs={12}>
+                  <Grid size={{ xs: 12 }}>
                     <MetricCard title="Light" icon={<WbSunnyIcon />}>
                       <Stack spacing={1}>
                         <Typography variant="h4">
@@ -217,7 +216,7 @@ export default function App() {
                 </Grid>
               </Grid>
 
-              <Grid item xs={12} md={6}>
+              <Grid size={{ xs: 12, md:6 }}>
                 <MetricCard title="Rain">
                   <Stack spacing={1}>
                     <Typography variant="h4">
@@ -246,7 +245,7 @@ export default function App() {
                 </MetricCard>
               </Grid>
 
-              <Grid item xs={12} md={6}>
+              <Grid size={{ xs: 12, md:6 }}>
                 <MetricCard title="Pressure">
                   <Stack spacing={1}>
                     <Typography variant="h4">
@@ -271,10 +270,10 @@ export default function App() {
                 </MetricCard>
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12}}>
                 <MetricCard title="Details (optional)">
                   <Grid container spacing={2}>
-                    <Grid item xs={12} md={4}>
+                    <Grid size={{ xs: 12, md:4 }}>
                       <Typography variant="body2" color="text.secondary">
                         Vapour pressure: {message ? `${formatNumber(message.vapourPressure, 3)} kPa` : "—"}
                       </Typography>
@@ -285,7 +284,7 @@ export default function App() {
                         Absolute humidity: {message ? `${formatNumber(message.absoluteHumidity, 2)} g/m³` : "—"}
                       </Typography>
                     </Grid>
-                    <Grid item xs={12} md={4}>
+                    <Grid size={{ xs: 12, md:4 }}>
                       <Typography variant="body2" color="text.secondary">
                         Wind chill: {message ? `${formatNumber(message.windChill, 1)} °C` : "—"}
                       </Typography>
@@ -296,7 +295,7 @@ export default function App() {
                         Condensation risk: {message?.condensationRisk ? "Yes" : "No"}
                       </Typography>
                     </Grid>
-                    <Grid item xs={12} md={4}>
+                    <Grid size={{ xs: 12, md:4 }}>
                       <Typography variant="body2" color="text.secondary">
                         STOMP URL: {config.stompUrl}
                       </Typography>

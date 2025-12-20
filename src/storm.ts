@@ -1,4 +1,5 @@
-import type { WeatherMessage } from "./types";
+import type {WeatherMessage} from "./types/WeatherMessage.ts";
+
 
 export type StormAlertLevel = "none" | "rising" | "high" | "warning";
 

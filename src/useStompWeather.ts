@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-//import type { WeatherMessage } from "./types";
 import { Client } from "@stomp/stompjs";
 import type { IMessage } from "@stomp/stompjs";
+import type {WeatherMessage} from "./types/WeatherMessage.ts";
 
 export type ConnectionState = "disconnected" | "connecting" | "connected";
 
